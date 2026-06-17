@@ -1,0 +1,209 @@
+/* ==========================================================================
+   RESPONSIVE DESIGN SYSTEM (MOBILE-FIRST BREAKPOINTS)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Tablet Media Queries (768px and up)
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  /* Layout Transformations */
+  .app-container {
+    flex-direction: row;
+  }
+
+  .main-header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 99;
+  }
+
+  .content-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0; /* Prevents flex items from overflowing */
+  }
+
+  /* Navigation: Hide Mobile Bottom Nav, Show Left Sidebar */
+  .sidebar-nav {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 100vh;
+    border-top: none;
+    border-right: 1px solid var(--border-color);
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: var(--spacing-lg) var(--spacing-md);
+    gap: var(--spacing-sm);
+    box-shadow: none;
+  }
+
+  /* Add Sidebar Header Branding */
+  .sidebar-nav::before {
+    content: 'DECODE ADMIN';
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text-primary);
+    padding: var(--spacing-sm) var(--spacing-md) var(--spacing-lg) var(--spacing-md);
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: var(--spacing-md);
+    width: 100%;
+  }
+
+  .nav-link {
+    flex-direction: row;
+    font-size: 0.9rem;
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    gap: var(--spacing-md);
+  }
+
+  .nav-link:hover {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+  }
+
+  .nav-link.active {
+    background-color: var(--primary);
+    color: #FFFFFF;
+  }
+
+  .nav-link.active svg {
+    stroke: #FFFFFF;
+  }
+
+  .nav-link-text {
+    display: inline;
+  }
+
+  /* Main Header Adjustments */
+  .main-header {
+    padding: var(--spacing-md) var(--spacing-xl);
+  }
+
+  /* Header Branding hidden since it's in sidebar */
+  .header-left .logo-text {
+    display: none;
+  }
+
+  /* Show Search Bar in Header */
+  .search-bar {
+    display: flex;
+    align-items: center;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    width: 260px;
+    transition: width var(--transition-normal);
+  }
+
+  .search-bar input {
+    width: 100%;
+    font-size: 0.875rem;
+  }
+
+  .search-bar svg {
+    width: 18px;
+    height: 18px;
+    color: var(--text-secondary);
+    margin-right: var(--spacing-xs);
+  }
+
+  /* Show Profile Name/Details */
+  .profile-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  .profile-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .profile-role {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+  }
+
+  /* Content Spacing */
+  .main-content {
+    padding: var(--spacing-xl);
+  }
+
+  /* KPI Grid layout */
+  .kpi-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Split Chart/Table view */
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .dashboard-grid .card-full {
+    grid-column: span 2;
+  }
+
+  /* Responsive tables vs cards toggle */
+  .mobile-cards-grid {
+    display: none;
+  }
+
+  .table-container {
+    display: block;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Desktop Media Queries (1024px and up)
+   -------------------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  /* KPI Grid layout */
+  .kpi-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  /* Double-Column Grid for Analytics */
+  .analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--spacing-lg);
+  }
+
+  .col-8 {
+    grid-column: span 8;
+  }
+
+  .col-4 {
+    grid-column: span 4;
+  }
+
+  .col-6 {
+    grid-column: span 6;
+  }
+
+  .search-bar {
+    width: 320px;
+  }
+}
+
+/* Hide navigation link labels for very small devices */
+@media (max-width: 360px) {
+  .nav-link-text {
+    display: none;
+  }
+  .nav-link {
+    padding: var(--spacing-sm);
+  }
+}
