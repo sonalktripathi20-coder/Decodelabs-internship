@@ -579,6 +579,22 @@ window.AppCtrl = {
    * @returns {Promise<Array>}
    */
   fetchOrders: async () => {
+    // Attempt to connect to live backend API first (Project 2 Integration)
+    try {
+      const response = await fetch('http://localhost:3000/api/orders', {
+        headers: {
+          'X-API-Key': 'decode-key-2026'
+        }
+      });
+      if (response.ok) {
+        const payload = await response.json();
+        console.log("Successfully connected to live DECODE REST API. Loaded orders from database.json.");
+        return payload.data; // The API wraps the response array inside the "data" field
+      }
+    } catch (apiError) {
+      console.log("Live backend server not running. Falling back to local/cached data source.", apiError.message);
+    }
+
     const customDataset = localStorage.getItem('custom-dataset');
     if (customDataset) {
       try {
